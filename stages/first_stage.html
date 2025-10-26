@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+        <title>Этап 1: Tailwind</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+<body class = "bg-gray-50 text-gray-800 font-sans">
+    <header class = "max-w-5xl mx-auto px-6 py-8 flex items-center justify-between">
+        <a href = "https://github.com/vsevolod1213" target = "_blank" rel = "noopener" class = "text-sm text-gray-500 hover:text-gray-700">Мой Github</a>
+        <span class = "text-sm text-gray-500">Этап 1. Изучение возможностей Tailwind CSS</span>
+    </header>
+
+<section class = "max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+            Tailwind CSS<br/>
+            <span class = "text-blue-600">база красивой вёрстки</span>
+        </h1>
+        <p class = "mt-4 text-gray-600">
+            На этом этапе происходит треировка собирать аккуратные блоки: сетки, карточки, тени, отступы, шрифты.
+            Без JS - только эстетика и адаптив.
+        </p>
+        <div class = "mt-6 flex gap-3">
+            <a class = "inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition"
+                href = "https://tailwindcss.com/" target = "_blank" rel = "noopener">Документация Tailwind</a>
+            <a class = "inline-flex items-center bg-white hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg shadow border transition"
+                href = "../index.html">К таймлайну</a>
+
+        </div>
+    </div>
+    <div class = "bg-white rounded-xl shadow-xl mt-4 p-6 border">
+        <div class = "aspect-video rounded-xl bg-gradient-to-br from-blue-100 via-white to-purple-100 flex items-center justify-center">
+            <span class = "text-sm text-gray-500">макет-превью без JS</span>
+        </div>
+        <ul class = "mt-6 grid grid-cols-2 gap-3 text-sm">
+            <li class = "bg-gray-100 rounded-lg px-3 py-2">✅ Сетки (grid/flex)</li>
+            <li class = "bg-gray-100 rounded-lg px-3 py-2">✅ Отступы / размеры</li>
+            <li class = "bg-gray-100 rounded-lg px-3 py-2">✅ Шрифты / цвета</li>
+            <li class = "bg-gray-100 rounded-lg px-3 py-2">✅ Тени / скругления</li>
+        </ul>
+    </div>
+</section>
+
+<section class = "max-w-5xl mx-auto px-6 py-10">
+    <h2 class = "text-2xl font-bold mb-4">Мини-галерея компонентов (без JS)</h2>
+    <p class = "text-gray-600 mb-6">Чистый Tailwind: кнопки, карточки, бейджи, таблица.</p>
+
+    <div class = "grid md:grid-cols-3 gap-6">
+        <div class = "bg-white rounded-xl border shadow-sm p-5 hover:shadow-md transition">
+            <h3 class = "font-semibold text-lg mb-1">Карточка</h3>
+            <p class = "text-gray-600 text-sm">Белый фон, тень, скругления, отступы.</p>
+            <div class = "mt-4 flex gap-2">
+                <span class = "inline-flex items-center px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700">UI</span>
+                <span class = "inline-flex items-center px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">UX</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class = "max-w-5xl mx-auto px-6 pb-16">
+    <h2 class = "text-2xl font-bold mb-4">Что я закрепил на этапе 1</h2>
+    <div class = "overflow-x-auto bg-white rounded-xl border shadow-sm">
+        <table class = "w-full text-left text-sm">
+            <thead class = "bg-gray-50 text-gray-600">
+                <tr>
+                    <th class = "px-4 py-3">Тема</th>
+                    <th class = "px-4 py-3">Tailwind классы</th>
+                    <th class = "px-4 py-3">Комментарий</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                <tr>
+                    <td class = "px-4 py-3">Отступы / размер</td>
+                    <td class = "px-4 py-3 text-gray-600">p-6, px-4, py-2, max-w-5xl</td>
+                    <td class = "px-4 py-3">Управляю ритмом и шириной контейнера</td>
+                </tr>
+                <tr>
+                    <td class = "px-4 py-3">Цвета / фон</td>
+                    <td class = "px-4 py-3 text-gray-600">bg-white, text-gray-600, bg-gradient-to-br</td>
+                    <td class = "px-4 py-3">Создают контраст и иерархию</td>
+                </tr>
+                <tr>
+                    <td class = "px-4 py-3">Тени / скругления</td>
+                    <td class = "px-4 py-3 text-gray-600">rounded-xl, shadow, hover:shadow-md</td>
+                    <td class = "px-4 py-3">Карточки «парят», приятнее глазу</td>
+                </tr>
+                <tr>
+                    <td class = "px-4 py-3">Сетки</td>
+                    <td class = "px-4 py-3 text-gray-600">grid, md:grid-cols-2, gap-6</td>
+                    <td class = "px-4 py-3">Адаптивная раскладка без медиа-запросов вручную</td>
+                </tr>
+            </tbody>
+        </table> 
+    </div>
+</section>
+
+<section class = "max-w-5xl mx-auto px-6 pb-10">
+    <div class = "flex justify-end">
+        <a class ="inline-flex bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition"
+            href = "second_stage.html">Следующий этап</a>
+    </div>
+</section>
+
+<footer class = "max-w-5xl mx-auto px-6 pb-10 text-sm text-gray-500">
+    © <span id = "y"></span> vsevolod1213 - Этап 1 (только Tailwind). Без единой строчки JS.
+    <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</footer>
+</body>
+</html>

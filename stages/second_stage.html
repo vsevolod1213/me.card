@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru" class = "scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+        <title>Этап 2: Tailwind + Vanilla JS</title>
+        <script>
+            (function() {
+                const KEY = 'theme';
+                const saved = localStorage.getItem(KEY);
+                function set(theme) {
+                    document.documentElement.classList.toggle('dark', theme === 'dark');
+                    localStorage.setItem(KEY, theme);
+                }
+                if (saved === 'light' || saved === 'dark') {
+                    set(saved); 
+                } else {
+                    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    set(sysDark ? 'dark' : 'light');
+                }
+            })();
+         </script>
+         <link href = "../dist/output.css" rel = "stylesheet">
+        
+
+    </head>
+    <body class = "bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 font-sans">
+
+        <header class = "max-w-5xl mx-auto px-6 py-8 flex items-center justify-between">
+            <a href = "first_stage.html" class = "text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">Предыдущий этап</a>
+            <div class = "flex items-center gap-3">
+                <span class = "text-sm text-gray-500 dark:text-gray-400">Этап 2. Tailwind + JS</span>
+                <button id ="themeSwitch" type="button" role = "switch" aria-checked="false"
+                    class = "relative inline-flex h-7 w-12 items-center rounded-full border border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-800 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                    title = "Переключить тему">
+
+                    <span id = "trackGlow"
+                        class = "absolute inset-0 rounded-full pointer-events-none transition-opacity duration-300 opacity-0 bg-gradient-to-r from-amber-300/40 via-amber-400/40 to-blue-400/40 dark:from-indigo-400/30 dark:via-blue-400/30 dark:to-amber-300/30"></span>
+                    <span id="thumb"
+                        class="absolute left-1 inline-flex h-5 w-5 translate-x-0 items-center justify-center rounded-full bg-amber-300 shadow-md transition-transform duration-300 will-change-transform dark:bg-gray-200">
+                        <span id="thumbIcon" class="text-[11px] leading-none select-none">☀️</span>
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <section class = "max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h1 class = "text-4xl md:text-5xl font-extrabold leading-tight">
+                    Tailwind + <span class="text-blue-600">Vanilla JS</span>
+                </h1>
+                <p class = "mt-4 text-gray-600 dark:text-gray-300">
+                    На этом этапе я добавляю интерактив без фреймворков модальные окна, переключатели, табы и темную тему.
+                </p>
+                <div class = "mt-6 flex gap-3">
+                    <button id = "openModal"
+                        class = "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition">
+                        Открыть модалку
+                    </button>
+                    <a class = "inline-flex items-center bg-white hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg shadow border transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 dark:hover:bg-gray-700"
+                        href = "https://developer.mozilla.org/ru/docs/Web/JavaScript" target = "_blank" rel = "noopener">Документация JS</a>
+                </div>
+            </div>
+        </section>
+            
+        <footer class = "max-w-5xl mx-auto px-6 py-10 text-sm text-gray-500 dark:text-gray-400">
+            © <span id = "y"></span> vsevolod1213 - Этап 2 (Tailwind + JS).
+        </footer>
+
+
+        <script>
+            document.getElementById('y').textContent=new Date().getFullYear();
+
+            const html = document.documentElement;
+            const media = window.matchMedia('(prefers-color-scheme: dark)');
+            const sw = document.getElementById('themeSwitch');
+            const thumb = document.getElementById('thumb');
+            const icon = document.getElementById('thumbIcon');
+            const glow = document.getElementById('trackGlow');
+
+            const KEY = 'theme';
+
+            function currentTheme() {
+                const t = localStorage.getItem(KEY);
+                return( t === 'dark' || t === 'light' ) ? t : (media.matches ? 'dark' : 'light');
+            }
+            
+            function applyTheme(theme) {
+                const isDark = theme === 'dark';
+                html.classList.toggle('dark', isDark);
+                thumb.classList.toggle('translate-x-0', !isDark);  
+                thumb.classList.toggle('translate-x-5', isDark);
+                glow.style.opacity = isDark ? '1' : '0';
+                icon.textContent = isDark ? '🌙' : '☀️';
+                sw.setAttribute('aria-checked', String(isDark));
+                sw.title = isDark ? 'Темная тема' : 'Светлая тема';
+                localStorage.setItem(KEY, isDark ? 'dark' : 'light');
+            }
+
+            applyTheme(currentTheme());
+
+            sw.addEventListener('click', () => {
+                const next = html.classList.contains('dark') ? 'light' : 'dark';
+                applyTheme(next);
+            });
+
+            const onSystemChange = (e) => {
+                applyTheme(e.matches ? 'dark' : 'light');
+            };
+            if (typeof media.addEventListener === 'function') {
+                media.addEventListener('change', onSystemChange);
+            } else if (typeof media.addListener === 'function') {
+                media.addListener(onSystemChange);
+            }
+
+
+            
+
+        </script>
+    </body>
+</html>
