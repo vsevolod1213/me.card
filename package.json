@@ -25,8 +25,8 @@
     "update-browserslist-db": "^1.1.4"
   },
   "scripts": {
-  "dev:css": "tailwindcss -c ./tailwind.config.js -i ./src/input.css -o ./dist/output.css --watch",
-  "build:css": "tailwindcss -c ./tailwind.config.js -i ./src/input.css -o ./dist/output.css --minify"
+  "dev:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch --content './stages/**/*.html' --content './**/*.js'",
+  "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify --content './stages/**/*.html' --content './**/*.js'"
 },
 
   "keywords": [],
