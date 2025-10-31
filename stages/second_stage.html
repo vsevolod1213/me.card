@@ -1,187 +1,384 @@
 <!DOCTYPE html>
-<html lang="ru" class = "scroll-smooth">
-    <head>
-        <meta charset="UTF-8">
-        <meta name = "viewport" content="width=device-width, initial-scale=1.0">
-        <title>Этап 2: Tailwind + Vanilla JS</title>
-        <script>
-            (function() {
-                const KEY = 'theme';
-                const saved = localStorage.getItem(KEY);
-                function set(theme) {
-                    document.documentElement.classList.toggle('dark', theme === 'dark');
-                    localStorage.setItem(KEY, theme);
-                }
-                if (saved === 'light' || saved === 'dark') {
-                    set(saved); 
-                } else {
-                    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    set(sysDark ? 'dark' : 'light');
-                }
-            })();
-         </script>
-         <link href = "../dist/output.css" rel = "stylesheet">
-        
+<html lang="ru" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Этап 2: Tailwind + Vanilla JS — обновлённая страница</title>
 
-    </head>
-    <body class = "bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 font-sans">
+    <script>
+      (function () {
+        const KEY = "theme";
+        const saved = localStorage.getItem(KEY);
+        function set(theme) {
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          localStorage.setItem(KEY, theme);
+        }
+        if (saved === "light" || saved === "dark") {
+          set(saved);
+        } else {
+          const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          set(sysDark ? "dark" : "light");
+        }
+      })();
+    </script>
 
-        <header class = "max-w-5xl mx-auto px-6 py-8 flex items-center justify-between">
-            <a href = "first_stage.html" class = "text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">Предыдущий этап</a>
-            <div class = "flex items-center gap-3">
-                <span class = "text-sm text-gray-500 dark:text-gray-400">Этап 2. Tailwind + JS</span>
-                <button id ="themeSwitch" type="button" role = "switch" aria-checked="false"
-                    class = "relative inline-flex h-7 w-12 items-center rounded-full border border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-800 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
-                    title = "Переключить тему">
+    <link href="../dist/output.css" rel="stylesheet" />
+  </head>
+  <body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 font-sans">
 
-                    <span id = "trackGlow"
-                        class = "absolute inset-0 rounded-full pointer-events-none transition-opacity duration-300 opacity-0 bg-gradient-to-r from-amber-300/40 via-amber-400/40 to-blue-400/40 dark:from-indigo-400/30 dark:via-blue-400/30 dark:to-amber-300/30"></span>
-                    <span id="thumb"
-                        class="absolute left-1 inline-flex h-5 w-5 translate-x-0 items-center justify-center rounded-full bg-amber-300 shadow-md transition-transform duration-300 will-change-transform dark:bg-gray-200">
-                        <span id="thumbIcon" class="text-[11px] leading-none select-none">☀️</span>
-                    </span>
-                </button>
-            </div>
-        </header>
+    <header class="max-w-5xl mx-auto px-6 py-8 flex items-center justify-between">
+      <a
+        href="first_stage.html"
+        class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+        >Предыдущий этап</a
+      >
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-gray-500 dark:text-gray-400">Этап 2. Tailwind + JS</span>
+        <button
+          id="themeSwitch"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          class="relative inline-flex h-7 w-12 items-center rounded-full border border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-800 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+          title="Переключить тему"
+        >
+          <span
+            id="trackGlow"
+            class="absolute inset-0 rounded-full pointer-events-none transition-opacity duration-300 opacity-0 bg-gradient-to-r from-amber-300/40 via-amber-400/40 to-blue-400/40 dark:from-indigo-400/30 dark:via-blue-400/30 dark:to-amber-300/30"
+          ></span>
+          <span
+            id="thumb"
+            class="absolute left-1 inline-flex h-5 w-5 translate-x-0 items-center justify-center rounded-full bg-amber-300 shadow-md transition-transform duration-300 will-change-transform dark:bg-gray-200"
+          >
+            <span id="thumbIcon" class="text-[11px] leading-none select-none">☀️</span>
+          </span>
+        </button>
+      </div>
+    </header>
 
-        <section class = "max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h1 class = "text-4xl md:text-5xl font-extrabold leading-tight">
-                    Tailwind + <span class="text-blue-600">Vanilla JS</span>
-                </h1>
-                <p class = "mt-4 text-gray-600 dark:text-gray-300">
-                    На этом этапе я добавляю интерактив без фреймворков модальные окна, переключатели, табы и темную тему.
-                </p>
-                <div class = "mt-6 flex gap-3">
-                    <button id = "openModal"
-                        class = "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition">
-                        Открыть модалку
-                    </button>
-                    <a class = "inline-flex items-center bg-white hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg shadow border transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 dark:hover:bg-gray-700"
-                        href = "https://developer.mozilla.org/ru/docs/Web/JavaScript" target = "_blank" rel = "noopener">Документация JS</a>
-                </div>
-            </div>
-        </section>
-        
-        <div id = "modalRoot" class = "fixed inset-0 z-50 hidden flex items-center justify-center px-6"
-            aria-hidden="true" role = "dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-            <button id="modalBackdrop" class="absolute inset-0 bg-gray-800/50"></button>
-
-            <div class = "relative w-full max-w-5xl mx-auto mt-6 rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
-                <div class = "mb-4 flex justify-between items-center">
-                    <h2 id = "modalTitle" class = "text-2xl font-bold">Пример модального окна</h2>
-                    <button id = "closeModal" class = "rounded-lg px-3 py-1 text-sm text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 select-none"
-                        aria-label = "Закрыть модальное окно">
-                            ✕
-                    </button>
-                </div>
-
-                <p class = "text-gray-600 dark:text-gray-300 mb-6">
-                    Это модалка на чистом JS: закрывается по Esc, клику по фону или по кресту. При открытии фокус уходит на модалку.
-                </p>
-                <div class = "flex justify-end gap-2">
-                    <button id = "modalCansel" class = "rounded-lg border px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 select-none">
-                        Отмена
-                    </button>
-
-                </div>
-
-            </div>
+    <section class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+          Tailwind + <span class="text-blue-600">Vanilla JS</span>
+        </h1>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">
+          На этом этапе добавляем интерактив без фреймворков: модальные окна, переключатели, табы,
+          аккордеон, уведомления и валидацию формы.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="openModal" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition">
+            Открыть модалку
+          </button>
+          <button id="showToast" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg shadow transition">
+            Показать уведомление
+          </button>
+          <a
+            class="inline-flex items-center bg-white hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg shadow border transition dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 dark:hover:bg-gray-700"
+            href="https://developer.mozilla.org/ru/docs/Web/JavaScript"
+            target="_blank"
+            rel="noopener"
+            >Документация JS</a
+          >
         </div>
-        
+      </div>
 
-        <footer class = "max-w-5xl mx-auto px-6 py-10 text-sm text-gray-500 dark:text-gray-400">
-            © <span id = "y"></span> vsevolod1213 - Этап 2 (Tailwind + JS).
-        </footer>
+      <div class="rounded-xl border border-gray-200 bg-white dark:bg-gray-800 dark:border-gray-700 p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold">Копирование в буфер</h3>
+          <button
+            id="copyBtn"
+            class="text-sm px-3 py-1 rounded-lg border bg-gray-50 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600"
+            data-tooltip="Скопировать код"
+            aria-describedby="tooltip-copy"
+          >
+            Копировать
+          </button>
+        </div>
+        <pre class="mt-3 overflow-x-auto text-xs md:text-sm"><code id="copyTarget" class="block p-3 rounded-lg bg-gray-50 dark:bg-gray-900">npm create vite@latest my-app -- --template vanilla</code></pre>
+        <p id="tooltip-copy" class="sr-only">Скопировать код в буфер обмена</p>
+      </div>
+    </section>
 
+    <section class="max-w-5xl mx-auto px-6 mt-12">
+      <h2 class="text-2xl font-bold mb-4">Табы (переключаемые панели)</h2>
+      <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4">
+        <div role="tablist" aria-label="Примеры компонентов" class="flex gap-2 flex-wrap">
+          <button class="tab-btn px-4 py-2 rounded-lg border text-sm" data-tab-target="tab-1" aria-selected="true" role="tab">
+            Аккордеон
+          </button>
+          <button class="tab-btn px-4 py-2 rounded-lg border text-sm" data-tab-target="tab-2" role="tab">
+            Форма
+          </button>
+          <button class="tab-btn px-4 py-2 rounded-lg border text-sm" data-tab-target="tab-3" role="tab">
+            О проекте
+          </button>
+        </div>
 
-        <script>
-            document.getElementById('y').textContent=new Date().getFullYear();
+        <div class="mt-4">
+          <div class="tab-panel" id="tab-1" role="tabpanel">
+            <details class="group rounded-lg border p-4 dark:border-gray-700">
+              <summary class="cursor-pointer list-none flex items-center justify-between">
+                <span class="font-medium">Что такое аккордеон?</span>
+                <span class="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600 dark:text-gray-300">
+                Это разворачиваемые блоки. Нативный элемент <code>&lt;details&gt;</code> работает без JS, а
+                стилизуем его Tailwind-классами.
+              </p>
+            </details>
+            <details class="group rounded-lg border p-4 mt-3 dark:border-gray-700">
+              <summary class="cursor-pointer list-none flex items-center justify-between">
+                <span class="font-medium">Почему это доступно?</span>
+                <span class="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <p class="mt-3 text-gray-600 dark:text-gray-300">
+                Элемент уже поддерживает клавиатуру и объявляет состояние открыто/закрыто для скринридеров.
+              </p>
+            </details>
+          </div>
 
-            const html = document.documentElement;
-            const media = window.matchMedia('(prefers-color-scheme: dark)');
-            const sw = document.getElementById('themeSwitch');
-            const thumb = document.getElementById('thumb');
-            const icon = document.getElementById('thumbIcon');
-            const glow = document.getElementById('trackGlow');
+          <div class="tab-panel hidden" id="tab-2" role="tabpanel">
+            <form id="demoForm" class="space-y-4 max-w-md">
+              <div>
+                <label for="email" class="block text-sm mb-1">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-lg border px-3 py-2 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <p id="emailError" class="mt-1 text-sm text-red-600 hidden">Введите корректный email</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" type="submit">Отправить</button>
+                <p id="formStatus" class="text-sm text-gray-500"></p>
+              </div>
+            </form>
+          </div>
 
-            const KEY = 'theme';
+          <div class="tab-panel hidden" id="tab-3" role="tabpanel">
+            <p class="text-gray-600 dark:text-gray-300">
+              Здесь мы собрали минимальный комплект интерактива: модалка, табы, аккордеон, уведомления и базовая
+              валидация формы — всё на чистом JS и Tailwind класcах.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            function currentTheme() {
-                const t = localStorage.getItem(KEY);
-                return( t === 'dark' || t === 'light' ) ? t : (media.matches ? 'dark' : 'light');
-            }
-            
-            function applyTheme(theme) {
-                const isDark = theme === 'dark';
-                html.classList.toggle('dark', isDark);
-                thumb.classList.toggle('translate-x-0', !isDark);  
-                thumb.classList.toggle('translate-x-5', isDark);
-                glow.style.opacity = isDark ? '1' : '0';
-                icon.textContent = isDark ? '🌙' : '☀️';
-                sw.setAttribute('aria-checked', String(isDark));
-                sw.title = isDark ? 'Темная тема' : 'Светлая тема';
-                localStorage.setItem(KEY, isDark ? 'dark' : 'light');
-            }
+    <div
+      id="modalRoot"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center px-6"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <button id="modalBackdrop" class="absolute inset-0 bg-gray-800/50" aria-label="Закрыть модальное окно по клику по фону"></button>
+      <div class="relative w-full max-w-5xl mx-auto mt-6 rounded-xl bg-white p-6 shadow-lg dark:bg-gray-800">
+        <div class="mb-4 flex justify-between items-center">
+          <h2 id="modalTitle" class="text-2xl font-bold">Пример модального окна</h2>
+          <button
+            id="closeModal"
+            class="rounded-lg px-3 py-1 text-sm text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 select-none"
+            aria-label="Закрыть модальное окно"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="text-gray-600 dark:text-gray-300 mb-6">
+          Это модалка на чистом JS: закрывается по Esc, клику по фону или по крестику. При открытии фокус уходит на
+          модалку, при закрытии — возвращается на кнопку «Открыть модалку».
+        </p>
+        <div class="flex justify-end gap-2">
+          <button id="modalCancel" class="rounded-lg border px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 select-none">Отмена</button>
+        </div>
+      </div>
+    </div>
 
-            applyTheme(currentTheme());
+    <div id="toastRoot" class="fixed bottom-4 right-4 space-y-2 z-[60]"></div>
 
-            sw.addEventListener('click', () => {
-                const next = html.classList.contains('dark') ? 'light' : 'dark';
-                applyTheme(next);
-            });
+    
+    <footer class="max-w-5xl mx-auto px-6 py-10 text-sm text-gray-500 dark:text-gray-400">
+      © <span id="y"></span> vsevolod1213 — Этап 2 (Tailwind + JS)
+    </footer>
 
-            const onSystemChange = (e) => {
-                applyTheme(e.matches ? 'dark' : 'light');
-            };
-            if (typeof media.addEventListener === 'function') {
-                media.addEventListener('change', onSystemChange);
-            } else if (typeof media.addListener === 'function') {
-                media.addListener(onSystemChange);
-            }
+   
+    <script>
+      
+      document.getElementById("y").textContent = new Date().getFullYear();
 
+ 
+      const html = document.documentElement;
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const sw = document.getElementById("themeSwitch");
+      const thumb = document.getElementById("thumb");
+      const icon = document.getElementById("thumbIcon");
+      const glow = document.getElementById("trackGlow");
+      const THEME_KEY = "theme";
 
-            // Modal logic
-            const openBtn = document.getElementById('openModal');
-            const modalRoot = document.getElementById('modalRoot');
-            const closeBtn = document.getElementById('closeModal');
-            const modalBackdrop = document.getElementById('modalBackdrop');
-            const modalCansel = document.getElementById('modalCansel');
+      function currentTheme() {
+        const t = localStorage.getItem(THEME_KEY);
+        return t === "dark" || t === "light" ? t : media.matches ? "dark" : "light";
+      }
 
-            function getInvalidFocusEl() {
-                return closeBtn || modalRoot.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-            }
-            
-            function openModal() {
-                modalRoot.classList.remove('hidden');
-                modalRoot.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-                const el = getInvalidFocusEl();
-                el && el.focus();
-            }
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        html.classList.toggle("dark", isDark);
+        thumb.classList.toggle("translate-x-0", !isDark);
+        thumb.classList.toggle("translate-x-5", isDark);
+        glow.style.opacity = isDark ? "1" : "0";
+        icon.textContent = isDark ? "🌙" : "☀️";
+        sw.setAttribute("aria-checked", String(isDark));
+        sw.title = isDark ? "Темная тема" : "Светлая тема";
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      }
 
-            function closeModal() {
-                modalRoot.classList.add('hidden');
-                modalRoot.setAttribute('aria-hidden', 'true');
-                document.body.style.overflow = '';
-                if (opeenBtn) {
-                    opeenBtn.focus();
-                }
-            }
+      applyTheme(currentTheme());
 
-            openBtn?.addEventListener('click', openModal);
-            closeBtn?.addEventListener('click', closeModal);
-            modalBackdrop?.addEventListener('click', closeModal);
-            modalCansel?.addEventListener('click', closeModal);
+      sw.addEventListener("click", () => {
+        const next = html.classList.contains("dark") ? "light" : "dark";
+        applyTheme(next);
+      });
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !modalRoot.classList.contains('hidden')) {
-                    e.preventDefault();
-                    closeModal();
-                }
-            });
+      const onSystemChange = (e) => {
+       
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved !== "dark" && saved !== "light") {
+          applyTheme(e.matches ? "dark" : "light");
+        }
+      };
+      if (typeof media.addEventListener === "function") media.addEventListener("change", onSystemChange);
+      else if (typeof media.addListener === "function") media.addListener(onSystemChange);
 
-        </script>
-    </body>
+      const openBtn = document.getElementById("openModal");
+      const modalRoot = document.getElementById("modalRoot");
+      const closeBtn = document.getElementById("closeModal");
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalCancel = document.getElementById("modalCancel");
+
+      function getFocusable(container) {
+        return Array.from(
+          container.querySelectorAll(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.hasAttribute("disabled"));
+      }
+
+      let lastFocused = null;
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        modalRoot.classList.remove("hidden");
+        modalRoot.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const [first] = getFocusable(modalRoot);
+        first && first.focus();
+      }
+
+      function closeModal() {
+        modalRoot.classList.add("hidden");
+        modalRoot.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        (lastFocused || openBtn)?.focus();
+      }
+
+      openBtn?.addEventListener("click", openModal);
+      closeBtn?.addEventListener("click", closeModal);
+      modalBackdrop?.addEventListener("click", closeModal);
+      modalCancel?.addEventListener("click", closeModal);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modalRoot.classList.contains("hidden")) {
+          e.preventDefault();
+          closeModal();
+        }
+      
+        if (e.key === "Tab" && !modalRoot.classList.contains("hidden")) {
+          const focusables = getFocusable(modalRoot);
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      const toastRoot = document.getElementById("toastRoot");
+      function toast(message, timeout = 2500) {
+        const el = document.createElement("div");
+        el.className =
+          "pointer-events-auto rounded-lg border border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-800/95 shadow px-4 py-2 text-sm";
+        el.textContent = message;
+        toastRoot.appendChild(el);
+        setTimeout(() => {
+          el.classList.add("opacity-0", "transition", "duration-300");
+          el.addEventListener("transitionend", () => el.remove(), { once: true });
+        }, timeout);
+      }
+
+      document.getElementById("showToast")?.addEventListener("click", () => {
+        toast("Готово! Уведомление показано ✨");
+      });
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyTarget = document.getElementById("copyTarget");
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(copyTarget.textContent.trim());
+          toast("Скопировано в буфер обмена");
+        } catch (e) {
+          toast("Не удалось скопировать", 2000);
+        }
+      });
+
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+
+      function setActiveTab(id) {
+        tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== id));
+        tabButtons.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tabTarget === id)));
+      }
+
+      tabButtons.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          setActiveTab(btn.dataset.tabTarget);
+        })
+      );
+
+      setActiveTab("tab-1");
+
+      const form = document.getElementById("demoForm");
+      const email = document.getElementById("email");
+      const emailError = document.getElementById("emailError");
+      const formStatus = document.getElementById("formStatus");
+
+      function validateEmail() {
+        const ok = email.checkValidity();
+        emailError.classList.toggle("hidden", ok);
+        email.classList.toggle("border-red-500", !ok);
+        return ok;
+      }
+
+      email?.addEventListener("input", validateEmail);
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (validateEmail()) {
+          formStatus.textContent = "✅ Форма отправлена (демо).";
+          toast("Форма успешно отправлена");
+          form.reset();
+        } else {
+          formStatus.textContent = "⚠️ Исправьте ошибки в форме.";
+          toast("Проверьте поля формы", 2000);
+        }
+      });
+    </script>
+  </body>
 </html>
